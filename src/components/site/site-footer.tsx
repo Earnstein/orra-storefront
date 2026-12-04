@@ -11,10 +11,10 @@ export function SiteFooter() {
       <Container className="flex flex-col gap-block py-section">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <p className="max-w-prose text-title">
-            New arrivals and private appointments, a few times a season.
+            A portfolio demo: shop the catalogue, pay with a test card and try the admin.
           </p>
-          <TextLink href="/newsletter" label>
-            Sign up for updates
+          <TextLink href={site.repository} label>
+            View the code on GitHub
           </TextLink>
         </div>
 

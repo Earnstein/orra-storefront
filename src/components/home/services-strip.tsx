@@ -1,4 +1,4 @@
-import { GiftIcon, RotateCcwIcon, TruckIcon, type LucideIcon } from "lucide-react";
+import { CreditCardIcon, RotateCcwIcon, TruckIcon, type LucideIcon } from "lucide-react";
 
 import { Container, Grid, Section, Stack } from "@/components/primitives";
 import { services } from "@/lib/content";
@@ -6,7 +6,7 @@ import { services } from "@/lib/content";
 const icons: Record<(typeof services)[number]["icon"], LucideIcon> = {
   truck: TruckIcon,
   returns: RotateCcwIcon,
-  gift: GiftIcon,
+  card: CreditCardIcon,
 };
 
 export function ServicesStrip() {

@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 
 export type Email = { to: string; subject: string; html: string; text: string };
 
-/** Resend's test sender: until M7 adds a domain, it only delivers to the Resend account's owner. */
+/** Resend's test sender: with no sending domain, it only delivers to the Resend account's owner. */
 export const EMAIL_FROM = `${site.name} <onboarding@resend.dev>`;
 
 export type SendOptions = {
