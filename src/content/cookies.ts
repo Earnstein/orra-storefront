@@ -1,7 +1,8 @@
 /**
  * The cookies page's table: every cookie and browser storage key the site sets, as production
  * names them (HTTPS adds the `__Host-` and `__Secure-` prefixes). `cookies.test.ts` checks the
- * names against the code, so a new cookie or key fails a test until it's listed here.
+ * names against the constants in the code, and pins the files that write cookies or storage, so a
+ * file that starts writing one fails until its names are listed here.
  */
 export type CookieRow = {
   name: string;
@@ -31,20 +32,20 @@ export const cookieRows: CookieRow[] = [
     kind: "cookie",
     setBy: "Orra",
     purpose: "Keeps you signed in.",
-    lasts: "30 days, renewed as you use the site; until you close the browser if you untick Remember me; 2 hours in the demo admin",
+    lasts: "30 days, renewed as you use the site; until you close the browser if you untick Stay signed in; 2 hours in the demo admin",
   },
   {
     name: "__Secure-better-auth.session_data",
     kind: "cookie",
     setBy: "Orra",
     purpose: "A signed copy of your session, so pages don't ask the database who you are every time.",
-    lasts: "5 minutes",
+    lasts: "5 minutes, or until you close the browser if that comes first and you didn't stay signed in",
   },
   {
     name: "__Secure-better-auth.dont_remember",
     kind: "cookie",
     setBy: "Orra",
-    purpose: "Set when you sign in without Remember me, and in the demo admin, so your session isn't extended.",
+    purpose: "Set when you untick Stay signed in, and in the demo admin, so your session isn't extended.",
     lasts: "Until you close the browser",
   },
   {
@@ -80,6 +81,13 @@ export const cookieRows: CookieRow[] = [
     kind: "local",
     setBy: "Orra",
     purpose: "Tells your other tabs that your name changed or you started the demo admin, so they update.",
+    lasts: "Until the next change",
+  },
+  {
+    name: "better-auth.message",
+    kind: "local",
+    setBy: "Orra",
+    purpose: "Written by the sign-in library when you sign out, so your other tabs hear of it.",
     lasts: "Until the next change",
   },
   {

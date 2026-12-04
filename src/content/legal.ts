@@ -21,9 +21,9 @@ export const legalPages: ProsePage[] = [
             list: [
               "Your account: your name, your email address and a hash of your password (never the password itself).",
               "Your sign-ins: each signed-in device's session, with its IP address and browser, so you can see and sign out your devices from your account.",
-              "Your orders: what you bought, the delivery address and phone number you typed at checkout, and the card's brand and last four digits as Stripe reports them. Card numbers go straight to Stripe and never reach us.",
-              "Your bag and saved items, in your account when signed in, or in this browser when not.",
-              "Short-lived counters by IP address that limit how often sign-in, sign-up, checkout and other actions can be tried.",
+              "Your orders: what you bought, your email address, the name and delivery address you typed at checkout, and the card's brand and last four digits as Stripe reports them. Your phone number and card details go straight to Stripe and never reach our database.",
+              "Your bag, on our servers: in your account when signed in, or linked to this browser by a cookie when not. Saved items are kept in your account when signed in, or in this browser when not.",
+              "Counters by IP address that limit how often sign-in, sign-up, checkout and other actions can be tried.",
             ],
           },
         ],
@@ -35,7 +35,7 @@ export const legalPages: ProsePage[] = [
             list: [
               "Vercel hosts the site, keeps request logs briefly and counts page views without cookies (Web Analytics).",
               "Neon runs the database.",
-              "Stripe takes the test payments and stores the card details you type into its form.",
+              "Stripe takes the test payments, and receives your email, name, delivery address, phone number and the card details you type into its form. It keeps them under its own privacy policy, beyond our deletion below.",
               "Resend sends emails, such as password resets and order confirmations.",
               "Better Auth Infra records sign-in events for the store owner's dashboard.",
               "Sentry receives error reports with email addresses, query strings, cookies and request bodies removed, and no IP address.",
@@ -46,7 +46,7 @@ export const legalPages: ProsePage[] = [
       {
         heading: "How long we keep it",
         body: [
-          `Orders, unfinished checkouts and bags left untouched are deleted after ${DEMO_DATA_DAYS} days. Your account, its sessions and saved items stay until you delete the account from your account page, which removes them at once.`,
+          `Orders, unfinished checkouts and bags left untouched are deleted after ${DEMO_DATA_DAYS} days, and the counters by IP address within two days. Your account, its sessions, saved items and bag stay until you delete the account from your account page, which removes them at once; its orders then follow the ${DEMO_DATA_DAYS}-day rule.`,
         ],
       },
       {

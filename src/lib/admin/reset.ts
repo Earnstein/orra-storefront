@@ -7,7 +7,7 @@ import { seedCatalog } from "@/db/seed";
 import { products as seedProducts } from "@/db/seed/catalog";
 import { rowsOf } from "@/lib/bag/queries";
 import { releaseExpiredHolds } from "@/lib/checkout/holds";
-import { DEMO_DATA_DAYS } from "./demo-data";
+import { DEMO_DATA_DAYS, RATE_LIMIT_KEEP_MS } from "./demo-data";
 
 // The privacy page states it, so it lives in its own module (this one is server-only).
 export { DEMO_DATA_DAYS };
@@ -42,6 +42,7 @@ export type ResetSummary = {
   archivedProducts: number;
   deletedImages: number;
   emailsSent: number;
+  deletedRateLimits: number;
   /** The steps that threw (logged); the steps after them still ran. */
   failedSteps: string[];
 };
@@ -62,7 +63,7 @@ const count = async (db: SeedDatabase, query: ReturnType<typeof sql>) => Number(
  * Puts the public demo back to its seed every night (the spec's steps, in order). Each step is one
  * statement or one idempotent call, so a step cut off is finished by the next run; a step that
  * throws is logged and listed in `failedSteps`, and the steps after it still run. Accounts,
- * sessions and roles are never touched; saved items and bag lines go with a deleted product, and
+ * sessions and roles are never touched (rate-limit counters older than a day are); saved items and bag lines go with a deleted product, and
  * bags untouched for 30 days (none an open checkout is paying from) go whole.
  */
 export async function resetDemo(deps: ResetDeps): Promise<ResetSummary> {
@@ -80,6 +81,7 @@ export async function resetDemo(deps: ResetDeps): Promise<ResetSummary> {
     archivedProducts: 0,
     deletedImages: 0,
     emailsSent: 0,
+    deletedRateLimits: 0,
     failedSteps: [],
   };
 
@@ -115,6 +117,12 @@ export async function resetDemo(deps: ResetDeps): Promise<ResetSummary> {
         delete from carts c where c.updated_at < ${cutoff}
           and not exists (select 1 from checkouts k where k.cart_id = c.id and k.status = 'open')
         returning 1) select count(*)::int as n from gone`,
+    );
+    // Rate-limit counters are keyed by IP address: once their window has passed they're only
+    // personal data (Better Auth's and ours alike; `last_request` is milliseconds).
+    summary.deletedRateLimits = await count(
+      db,
+      sql`with gone as (delete from rate_limit where last_request < ${now.getTime() - RATE_LIMIT_KEEP_MS} returning 1) select count(*)::int as n from gone`,
     );
   });
 

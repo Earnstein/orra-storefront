@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Cluster, Stack } from "@/components/primitives";
+import { Stack } from "@/components/primitives";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   Breadcrumb,
@@ -59,14 +59,6 @@ export function ProductInfo({ product }: { product: Product }) {
             image: product.images[0],
           }}
         />
-        <Cluster gap="lg" className="gap-y-2 caption">
-          <Link href="/help/contact" className="link">
-            Contact an advisor
-          </Link>
-          <Link href={`/stores?product=${product.slug}`} className="link">
-            Find in store or book an appointment
-          </Link>
-        </Cluster>
       </Stack>
 
       <Accordion multiple defaultValue={["description"]} className="border-y">
