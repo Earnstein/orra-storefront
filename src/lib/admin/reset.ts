@@ -7,14 +7,16 @@ import { seedCatalog } from "@/db/seed";
 import { products as seedProducts } from "@/db/seed/catalog";
 import { rowsOf } from "@/lib/bag/queries";
 import { releaseExpiredHolds } from "@/lib/checkout/holds";
+import { DEMO_DATA_DAYS } from "./demo-data";
 
-/** Carts untouched, and finished checkouts and orders placed, longer ago than this are cleared. */
-export const DEMO_DATA_DAYS = 30;
+// The privacy page states it, so it lives in its own module (this one is server-only).
+export { DEMO_DATA_DAYS };
+
 /** Photos uploaded more recently than this are kept: the product they're for may not be saved yet. */
 const PHOTO_GRACE_MS = 60 * 60_000;
 /**
  * Unsent confirmation emails retried per night (newest first), for orders of the last 2 days only:
- * until M7's domain, Resend's test sender delivers to the owner alone, so a shopper's email fails
+ * with no sending domain, Resend's test sender delivers to the owner alone, so a shopper's email fails
  * for good, and a confirmation weeks late is worse than none.
  */
 const EMAILS_PER_RUN = 25;

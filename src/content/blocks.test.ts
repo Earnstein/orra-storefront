@@ -33,6 +33,8 @@ const known: KnownContent = {
   categories: new Set(["bags", "shoes", "jewellery"]),
   audienceCategories: { women: new Set(["bags", "jewellery"]), men: new Set(["bags", "shoes"]) },
   storySlugs: new Set(["knitwear"]),
+  helpSlugs: new Set(["contact"]),
+  legalSlugs: new Set(["privacy"]),
 };
 
 describe("collectProductSlugs", () => {
@@ -92,7 +94,7 @@ describe("findContentProblems", () => {
       "/collections/women/unknown",
       "/stories/unknown",
       "/products/unknown",
-      "/about",
+      "/about/careers",
       "collections/new",
     ]) {
       expect(findContentProblems([page({ blocks: [textWithAction(href)] })], known), href).toHaveLength(1);

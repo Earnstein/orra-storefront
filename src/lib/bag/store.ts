@@ -8,7 +8,7 @@ import { addSaved, EMPTY_BAG, parseBagState, removeSaved, toggleSaved, withoutLi
 // state): saved items while signed out, and bag lines from before M5 until BagImport moves them
 // to the server. The bag itself lives on the server (useBag in use-bag.ts).
 
-const STORAGE_KEY = "orra:bag:v1";
+export const STORAGE_KEY = "orra:bag:v1";
 const listeners = new Set<() => void>();
 let state: BagState = EMPTY_BAG;
 let loaded = false;

@@ -21,7 +21,7 @@ export async function fetchSessionUser({ uncached = false } = {}): Promise<Brows
 
 // Written when this tab changes the user (a rename), so other tabs re-read the session. Signing out
 // writes SIGNED_OUT_AT. (Better Auth's client only broadcasts while its own session store is in use.)
-const SESSION_CHANGED_AT = "orra:session-changed-at";
+export const SESSION_CHANGED_AT = "orra:session-changed-at";
 
 /** Tells this browser's other tabs to re-read the session. */
 export function announceSessionChange() {

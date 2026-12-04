@@ -1,25 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import type { Audience } from "@/db/schema/catalog";
-import { categories, products } from "@/db/seed/catalog";
-import { findContentProblems, type KnownContent } from "./blocks";
+import { categories } from "@/db/seed/catalog";
+import { knownFromSeed } from "@/test/known-content";
+import { findContentProblems } from "./blocks";
 import { landings } from "./landings";
 import { getStory, homepageStory, stories } from "./stories";
-
-/**
- * What editorial content may refer to, from the seed catalogue. Previews are seeded from it and
- * production was seeded from it once; products edited later in a database aren't covered.
- */
-function knownFromSeed(): KnownContent {
-  const forAudience = (audience: Audience) =>
-    new Set(products.filter((p) => p.audience === audience || p.audience === "unisex").map((p) => p.category));
-  return {
-    productAudiences: new Map(products.map((p) => [p.slug, p.audience])),
-    categories: new Set(categories.map((c) => c.slug)),
-    audienceCategories: { women: forAudience("women"), men: forAudience("men") },
-    storySlugs: new Set(stories.map((story) => story.slug)),
-  };
-}
 
 describe("Women and Men landings", () => {
   const known = knownFromSeed();
