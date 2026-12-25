@@ -23,7 +23,7 @@ export const authOptions = {
     enabled: true,
     minPasswordLength: PASSWORD_MIN,
     maxPasswordLength: PASSWORD_MAX,
-    // No sending domain until M7, so sign-up can't wait for a verification email.
+    // No sending domain, so sign-up can't wait for a verification email.
     requireEmailVerification: false,
     resetPasswordTokenExpiresIn: 60 * 60,
     revokeSessionsOnPasswordReset: true,

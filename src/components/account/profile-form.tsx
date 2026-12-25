@@ -18,8 +18,8 @@ import { nameSchema } from "@/lib/auth/schemas";
 const schema = z.object({ name: nameSchema });
 
 /**
- * The name, editable inline (Edit → field with Save and Cancel), and the email, read-only until
- * M7 adds the confirmation email that changing it needs. Confirmations are announced politely.
+ * The name, editable inline (Edit → field with Save and Cancel), and the email, read-only: changing it
+ * needs a confirmation email, and there is no sending domain. Confirmations are announced politely.
  */
 export function ProfileForm({ name: initialName, email }: { name: string; email: string }) {
   const [name, setName] = useState(initialName);

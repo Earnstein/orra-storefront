@@ -2,16 +2,10 @@ import Link from "next/link";
 
 import { Container } from "@/components/primitives";
 import { SearchButton } from "@/components/search/search-button";
-import { primaryNav, site } from "@/lib/site";
+import { primaryNav, site, utilityNav } from "@/lib/site";
 import { AccountMenu } from "./account-menu";
 import { BagLink } from "./bag-link";
 import { MobileNav } from "./mobile-nav";
-
-// Below the account links (which come from the session) in the phone menu.
-const serviceLinks = [
-  { label: "Find a store", href: "/stores" },
-  { label: "Contact us", href: "/help/contact" },
-];
 
 export function SiteHeader() {
   return (
@@ -19,7 +13,7 @@ export function SiteHeader() {
       <Container className="grid h-header grid-cols-[1fr_auto_1fr] items-center gap-4">
         <div className="flex items-center">
           <div className="-ml-2.5 lg:hidden">
-            <MobileNav links={primaryNav} secondary={serviceLinks} />
+            <MobileNav links={primaryNav} secondary={utilityNav} />
           </div>
           <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
             {primaryNav.map((link) => (

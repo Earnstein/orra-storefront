@@ -84,7 +84,7 @@ test("keyboard focus is visible on inverse bands", async ({ page }) => {
 });
 
 // One test per page, so each has its own timeout and they run in parallel.
-for (const path of ["/", "/products/double-monk-shoe", "/collections/new", "/stories", "/stories/knitwear", "/women", "/men", "/does-not-exist"]) {
+for (const path of ["/", "/products/double-monk-shoe", "/collections/new", "/stories", "/stories/knitwear", "/women", "/men", "/help/delivery", "/legal/cookies", "/does-not-exist"]) {
   test(`no horizontal overflow on ${path}`, async ({ page }) => {
     // The project's own viewport, then the narrowest phone we support (the mobile project is 412 wide).
     for (const width of [page.viewportSize()!.width, 375]) {

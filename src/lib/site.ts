@@ -4,6 +4,7 @@ export const site = {
   description: "Leather goods, shoes and ready-to-wear, made to last.",
   locale: "en-US",
   currency: "USD",
+  repository: "https://github.com/Earnstein/orra-storefront",
 } as const;
 
 export type NavLink = { label: string; href: string };
@@ -17,6 +18,10 @@ export const primaryNav: NavLink[] = [
   { label: "Accessories", href: "/collections/accessories" },
 ];
 
+/** Below the account links in the phone menu. */
+export const utilityNav: NavLink[] = [{ label: "Contact us", href: "/help/contact" }];
+
+/** Every link here must lead to a page: `site.test.ts` checks them against the routes. */
 export const footerNav: { title: string; links: NavLink[] }[] = [
   {
     title: "Help",
@@ -24,24 +29,13 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "Contact us", href: "/help/contact" },
       { label: "Delivery", href: "/help/delivery" },
       { label: "Returns", href: "/help/returns" },
-      { label: "Size guide", href: "/help/size-guide" },
-    ],
-  },
-  {
-    title: "Services",
-    links: [
-      { label: "Gift wrapping", href: "/services/gifting" },
-      { label: "Repairs and care", href: "/services/care" },
-      { label: "Book an appointment", href: "/services/appointments" },
     ],
   },
   {
     title: "About",
     links: [
-      { label: "Our story", href: "/about" },
+      { label: "About this project", href: "/about" },
       { label: "Stories", href: "/stories" },
-      { label: "Materials", href: "/about/materials" },
-      { label: "Careers", href: "/about/careers" },
       { label: "Try the admin", href: "/admin/try" },
     ],
   },

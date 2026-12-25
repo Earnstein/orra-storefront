@@ -1,13 +1,14 @@
 import { eq, inArray, sql } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { carts, checkouts, orderItems, orders, products, savedItems, session as sessions, user as users } from "@/db/schema";
+import { carts, checkouts, orderItems, orders, products, rateLimit, savedItems, session as sessions, user as users } from "@/db/schema";
 import type { SeedDatabase } from "@/db/seed";
 import { products as seedProducts } from "@/db/seed/catalog";
 import { ensureCart } from "@/lib/bag/cart";
 import { addLine } from "@/lib/bag/mutations";
 import { startCheckoutWith } from "@/lib/checkout/start";
 import { createFakeProvider, type FakeProvider } from "@/lib/payments/fake";
+import { withinLimit } from "@/lib/rate-limit";
 import { createTestDb } from "@/test/db";
 import { placeOrder } from "@/test/orders";
 import { createProduct } from "./products/mutations";
@@ -105,6 +106,18 @@ describe("resetDemo", () => {
     expect(await db.select().from(orders).where(eq(orders.id, recent.orderId))).toHaveLength(1);
     expect(await db.select().from(carts).where(eq(carts.id, oldCart))).toEqual([]);
     expect(await db.select().from(carts).where(eq(carts.id, recentCart))).toHaveLength(1);
+  });
+
+  it("deletes rate-limit counters, which are keyed by IP address, once a day has passed", async () => {
+    await withinLimit(db, "client-error:203.0.113.9", { max: 20, windowMs: DAY }, NOW.getTime() - DAY - 60_000);
+    await withinLimit(db, "checkout:203.0.113.10", { max: 5, windowMs: 10 * 60_000 }, NOW.getTime() - 60_000);
+
+    const summary = await resetDemo(deps());
+
+    expect(summary).toMatchObject({ deletedRateLimits: 1, failedSteps: [] });
+    const keys = await db.select({ key: rateLimit.key }).from(rateLimit);
+    expect(keys.map((row) => row.key)).not.toContain("client-error:203.0.113.9");
+    expect(keys.map((row) => row.key)).toContain("checkout:203.0.113.10");
   });
 
   it("keeps an old cart while an open checkout is paying from it", async () => {
@@ -215,7 +228,7 @@ describe("resetDemo", () => {
 
     const again = await resetDemo(deps());
 
-    expect(again).toMatchObject({ releasedHolds: 0, deletedCarts: 0, deletedCheckouts: 0, deletedOrders: 0, deletedProducts: 0, archivedProducts: 0, deletedImages: 0, emailsSent: 0, failedSteps: [] });
+    expect(again).toMatchObject({ releasedHolds: 0, deletedCarts: 0, deletedCheckouts: 0, deletedOrders: 0, deletedProducts: 0, archivedProducts: 0, deletedImages: 0, emailsSent: 0, deletedRateLimits: 0, failedSteps: [] });
     expect(await db.select({ slug: products.slug, name: products.name, price: products.price, stock: products.stock, archivedAt: products.archivedAt, createdAt: products.createdAt }).from(products).orderBy(products.slug)).toEqual(before);
   });
 

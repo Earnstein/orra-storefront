@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useBrowserSession } from "@/lib/auth/browser-session";
 import { notifyBagCount } from "@/lib/bag/use-bag-count";
 import { startCheckout, type CheckoutStart } from "@/lib/checkout/actions";
+import { CHECKOUT_EMAIL_KEY } from "@/lib/checkout/email-key";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { CheckoutGate } from "./checkout-gate";
@@ -18,11 +19,9 @@ import { DemoBanner } from "./demo-banner";
 
 const CheckoutForm = lazy(() => import("./checkout-form"));
 
-const EMAIL_KEY = "orra:checkout-email";
-
 function rememberedEmail(): string | null {
   try {
-    return sessionStorage.getItem(EMAIL_KEY);
+    return sessionStorage.getItem(CHECKOUT_EMAIL_KEY);
   } catch {
     return null;
   }
@@ -30,8 +29,8 @@ function rememberedEmail(): string | null {
 
 function rememberEmail(email: string | null) {
   try {
-    if (email) sessionStorage.setItem(EMAIL_KEY, email);
-    else sessionStorage.removeItem(EMAIL_KEY);
+    if (email) sessionStorage.setItem(CHECKOUT_EMAIL_KEY, email);
+    else sessionStorage.removeItem(CHECKOUT_EMAIL_KEY);
   } catch {
     // Without storage a reload asks for the email again.
   }

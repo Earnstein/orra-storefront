@@ -1,3 +1,4 @@
+import { DELIVERY_BUSINESS_DAYS } from "@/lib/catalog/delivery";
 import type { CatalogImage } from "@/lib/catalog/types";
 
 /**
@@ -114,7 +115,7 @@ export const featuredCollections: FeaturedCollection[] = [
 ];
 
 export const services = [
-  { icon: "truck", title: "Complimentary delivery", body: "On every order, tracked from dispatch to your door." },
-  { icon: "returns", title: "30-day returns", body: "Send it back unworn within 30 days for a full refund." },
-  { icon: "gift", title: "Gift wrapping", body: "Add wrapping and a handwritten note at checkout." },
+  { icon: "truck", title: "Complimentary delivery", body: `Free US delivery on every order, in ${DELIVERY_BUSINESS_DAYS.min}–${DELIVERY_BUSINESS_DAYS.max} business days.` },
+  { icon: "returns", title: "30-day returns", body: "Our promise for a real store; in this demo, nothing ships." },
+  { icon: "card", title: "Test payments only", body: "Pay with Stripe's test card; no real money is taken." },
 ] as const;

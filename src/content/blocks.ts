@@ -20,6 +20,8 @@ export type KnownContent = {
   /** Categories that have products for the audience, counting unisex ones. */
   audienceCategories: Record<"women" | "men", Set<string>>;
   storySlugs: Set<string>;
+  helpSlugs: Set<string>;
+  legalSlugs: Set<string>;
 };
 
 /**
@@ -93,15 +95,18 @@ export function findContentProblems(pages: (EditorialPage & { image?: CatalogIma
 const collectionSlugs: readonly string[] = RESERVED_COLLECTION_SLUGS;
 
 /**
- * Matches the app's routes: /, /women, /men, /stories[/<story>], /products/<product>, /collections/…
- * Links must be bare paths: a query, hash or trailing slash is reported. Collection links are
- * checked for existence, not for having products (an empty tab shows the empty state).
+ * Matches the app's routes: /, /women, /men, /about, /admin/try, /stories[/<story>],
+ * /help/<page>, /legal/<page>, /products/<product>, /collections/… Links must be bare paths: a
+ * query, hash or trailing slash is reported. Collection links are checked for existence, not for
+ * having products (an empty tab shows the empty state). Used for content and the site's navigation.
  */
-function isKnownRoute(href: string, known: KnownContent): boolean {
-  if (["/", "/women", "/men", "/stories"].includes(href)) return true;
+export function isKnownRoute(href: string, known: KnownContent): boolean {
+  if (["/", "/women", "/men", "/stories", "/about", "/admin/try"].includes(href)) return true;
   const [, section, first, second, ...rest] = href.split("/");
   if (!href.startsWith("/") || rest.length > 0) return false;
   if (section === "stories") return second === undefined && known.storySlugs.has(first);
+  if (section === "help") return second === undefined && known.helpSlugs.has(first);
+  if (section === "legal") return second === undefined && known.legalSlugs.has(first);
   if (section === "products") return second === undefined && known.productAudiences.has(first);
   if (section !== "collections" || first === undefined) return false;
   if (collectionSlugs.includes(first)) return second === undefined || known.categories.has(second);

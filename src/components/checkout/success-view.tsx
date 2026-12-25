@@ -149,7 +149,7 @@ function Confirmed({ order, signedIn }: { order: ConfirmedOrder; signedIn: boole
         <p className="text-body">
           We&apos;ve emailed a confirmation to <span className="break-all">{order.email}</span>.
         </p>
-        <p className="text-caption text-muted-foreground">In this demo, emails only reach the store owner until launch.</p>
+        <p className="text-caption text-muted-foreground">In this demo, emails only reach the store owner.</p>
       </div>
 
       <div className="grid items-start gap-block lg:grid-cols-3">
