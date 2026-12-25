@@ -5,6 +5,8 @@ export const site = {
   locale: "en-US",
   currency: "USD",
   repository: "https://github.com/Earnstein/orra-storefront",
+  /** The production site: canonical URLs, sharing images and the sitemap are absolute on it. */
+  url: "https://orra-storefront.vercel.app",
 } as const;
 
 export type NavLink = { label: string; href: string };

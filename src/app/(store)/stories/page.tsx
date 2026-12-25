@@ -4,11 +4,15 @@ import Link from "next/link";
 
 import { Container, Grid, Media, Section } from "@/components/primitives";
 import { stories } from "@/content/stories";
+import { ogImage } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/stories",
   title: "Stories",
   description: "How our pieces are made: the materials, the workshops and the people behind them.",
-};
+  images: stories[0] ? [ogImage(stories[0].image)] : undefined,
+});
 
 export default function StoriesPage() {
   return (

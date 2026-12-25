@@ -5,6 +5,7 @@ import { EditorialBlocks } from "@/components/editorial/editorial-blocks";
 import { StoryBlock } from "@/components/editorial/story-block";
 import { getStory, stories } from "@/content/stories";
 import { ogImage } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/seo";
 
 // Stories live in code, so every page is prerendered; the products they show come from cached
 // catalogue reads. Unknown slugs render on request and 404 through notFound().
@@ -20,11 +21,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/stories/[slug]">): Promise<Metadata> {
   const story = getStory((await params).slug);
   if (!story) return {};
-  return {
+  return pageMetadata({
+    path: `/stories/${story.slug}`,
     title: story.title,
     description: story.description,
-    openGraph: { type: "article", images: [ogImage(story.image)] },
-  };
+    type: "article",
+    images: [ogImage(story.image)],
+  });
 }
 
 export default async function StoryPage({ params }: PageProps<"/stories/[slug]">) {
