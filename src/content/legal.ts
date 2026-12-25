@@ -46,7 +46,7 @@ export const legalPages: ProsePage[] = [
       {
         heading: "How long we keep it",
         body: [
-          `Orders, unfinished checkouts and bags left untouched are deleted after ${DEMO_DATA_DAYS} days, and the counters by IP address within two days. Your account, its sessions, saved items and bag stay until you delete the account from your account page, which removes them at once; its orders then follow the ${DEMO_DATA_DAYS}-day rule.`,
+          `Orders, unfinished checkouts and bags left untouched are deleted after ${DEMO_DATA_DAYS} days, whether you're signed in or not, and the counters by IP address within two days. Your account, its sessions and saved items stay until you delete the account from your account page, which removes them and your bag at once; its orders then follow the ${DEMO_DATA_DAYS}-day rule.`,
         ],
       },
       {
