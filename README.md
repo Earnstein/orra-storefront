@@ -14,7 +14,7 @@ A portfolio demo of a luxury fashion storefront: a real catalogue, search, accou
 - Browse Women, Men and New in; filter by colour, material and price; search (it forgives a typo).
 - Save items, add them to your bag, and check out as a guest or with an account.
 - Pay with Stripe's test card `4242 4242 4242 4242`, any future date and any CVC. You get a confirmation page and an order history.
-- **Try the admin** (footer, About): edit a product's name, price or stock and see the store change at once. Shoppers' details are masked for the demo, and the catalogue is put back every night.
+- **Try the admin** (footer, About): edit a product's name, price or stock and see the store change within moments. Shoppers' details are masked for the demo, and the catalogue is put back every night.
 
 ## Stack
 
@@ -39,7 +39,7 @@ A portfolio demo of a luxury fashion storefront: a real catalogue, search, accou
 
 **Accounts.** Better Auth with sessions checked on the server for anything that acts; pages stay static and read who's signed in from the browser. Password reset, saved items, device sign-out and account deletion are built in.
 
-**Admin and demo.** Roles from Better Auth's admin plugin with our own permissions. The owner manages products and orders (fulfil, cancel with a refund). "Try the admin" signs a visitor in as a shared demo admin for two hours: names, emails and addresses are masked on the server, account endpoints are closed to that role, and a nightly cron re-seeds the catalogue and prunes old data. Saving a product invalidates the catalogue cache, so the store shows the edit at once.
+**Admin and demo.** Roles from Better Auth's admin plugin with our own permissions. The owner manages products and orders (fulfil, cancel with a refund). "Try the admin" signs a visitor in as a shared demo admin for two hours: names, emails and addresses are masked on the server, account endpoints are closed to that role, and a nightly cron re-seeds the catalogue and prunes old data. Saving a product invalidates the catalogue cache, so the store shows the edit from the next visit.
 
 ## Running locally
 
@@ -48,11 +48,13 @@ You need Node 22 or later and a Neon project (use a development branch, never pr
 ```bash
 npm install
 cp .env.example .env.local      # fill in DATABASE_URL (your dev branch), BETTER_AUTH_SECRET, BETTER_AUTH_URL
-npm run db:seed -- --check      # must say "not production"
+npm run db:seed -- --check      # which database DATABASE_URL points at (see below)
 npm run db:migrate
 npm run db:seed
 npm run dev                     # http://localhost:3000
 ```
+
+If you also run a production database, put its host in `PRODUCTION_DB_HOST` (in `.env`): the check then has to say `not production`, and `db:migrate` and `db:seed` refuse production unless run with `-- --production`. Without it the check says `unknown`.
 
 Stripe test keys, Resend, Sentry and Vercel Blob are optional; each is explained in `.env.example`, and the site works without them (checkout says payments are unavailable).
 

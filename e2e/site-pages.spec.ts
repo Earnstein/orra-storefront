@@ -15,7 +15,7 @@ test("/about answers with the case study, and its screenshots load", async ({ pa
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("About this project");
   const shots = page.getByRole("main").locator('img[src*="case-study"]');
   await expect(shots).toHaveCount(5);
-  // Each screenshot through the image optimiser answers with an image.
+  // Each screenshot (served as committed, unoptimized) answers with an image.
   for (const src of await shots.evaluateAll((images) => images.map((image) => (image as HTMLImageElement).currentSrc || image.getAttribute("src")!))) {
     const answer = await page.request.get(src);
     expect(answer.status(), src).toBe(200);

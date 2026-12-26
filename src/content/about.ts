@@ -38,7 +38,7 @@ export const aboutPage: ProsePage = {
             "Browse Women, Men and New in, filter by colour, material and price, and search (it forgives a typo).",
             "Save items, add them to your bag, and check out as a guest or with an account.",
             "Pay with Stripe's test card 4242 4242 4242 4242, any future date and any CVC. Your order gets a confirmation page and an order history.",
-            "Try the admin from the footer: edit a product's name, price or stock and see the store change straight away. Orders are shown with the shoppers' details masked, and everything is put back every night.",
+            "Try the admin from the footer: edit a product's name, price or stock and see the store change within moments. Orders are shown with the shoppers' details masked, and the catalogue is put back every night.",
           ],
         },
       ],
@@ -64,7 +64,7 @@ export const aboutPage: ProsePage = {
         "Stock is held while you pay. Starting checkout takes the units for 31 minutes in one transaction, so two shoppers can't buy the last tote; a hold that runs out gives them back.",
         "The card is only authorised at first. The money is taken once the order is safely written, and if that fails the authorisation is cancelled, so a shopper is never charged for an order that doesn't exist.",
         "The demo admin is shared by every visitor, so the server masks names, emails and addresses before they leave it, closes every account and session endpoint to that role, and the nightly reset re-seeds the catalogue.",
-        "Admin edits show on the store at once: saving a product invalidates the cached catalogue and its CDN entries, while every other page stays prerendered.",
+        "Admin edits reach the store within moments: saving a product invalidates the cached catalogue and its CDN entries, so the next visit renders it afresh, while every other page stays prerendered.",
       ],
     },
     {
