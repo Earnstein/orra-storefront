@@ -110,7 +110,7 @@ test("the added-to-bag panel", async ({ page }) => {
 });
 
 // Every page type at rest (M7): each waits for its own content, then expects no serious or critical
-// violations. /about joins with its page (module 6).
+// violations.
 const pages: { name: string; path: string; ready: (page: Page) => ReturnType<Page["locator"]> }[] = [
   { name: "a product page", path: "/products/leather-tote-tan", ready: (page) => page.getByRole("heading", { level: 1, name: "Leather tote" }) },
   { name: "the Women landing", path: "/women", ready: (page) => page.getByRole("heading", { name: "The edit" }) },
@@ -118,6 +118,7 @@ const pages: { name: string; path: string; ready: (page: Page) => ReturnType<Pag
   { name: "a story", path: "/stories/knitwear", ready: (page) => page.getByRole("heading", { name: "Shop the story" }) },
   { name: "search results", path: "/search?q=leather", ready: (page) => page.getByRole("main").locator('a[href^="/products/"]').first() },
   { name: "the not-found page", path: "/no-such-page", ready: (page) => page.getByRole("heading", { level: 1 }) },
+  { name: "the case study", path: "/about", ready: (page) => page.getByRole("heading", { level: 1, name: "About this project" }) },
   { name: "a help page", path: "/help/delivery", ready: (page) => page.getByRole("heading", { level: 1, name: "Delivery" }) },
   // A table from md, one block per cookie on phones.
   { name: "a legal page with its table", path: "/legal/cookies", ready: (page) => page.locator("main table, main ul").filter({ visible: true }).first() },
