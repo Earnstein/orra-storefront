@@ -1,6 +1,7 @@
 // The LCP warning Lighthouse CI can't express (an assertion has one level): after `lhci autorun`,
 // reads the reports it kept in .lighthouseci/ and warns, without failing, when a page's median
-// LCP is over its budget + 10%. The + 25% error is lighthouserc.cjs's own assertion.
+// LCP is over its budget + 10%. The + 25% error is lighthouserc.cjs's own assertion, on the same
+// median (Lighthouse CI's "median": the middle value, or the mean of the middle two).
 import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
@@ -17,7 +18,8 @@ for (const file of readdirSync(dir).filter((name) => /^lhr-.*\.json$/.test(name)
 for (const [path, budget] of Object.entries(LCP_MS)) {
   const runs = (byPath.get(path) ?? []).sort((a, b) => a - b);
   if (runs.length === 0) continue;
-  const median = runs[Math.floor(runs.length / 2)];
+  const middle = Math.floor((runs.length - 1) / 2);
+  const median = runs.length % 2 === 1 ? runs[middle] : (runs[middle] + runs[middle + 1]) / 2;
   const limit = Math.round(budget * 1.1);
   const line = `${path}: median LCP ${Math.round(median)} ms (warn above ${limit} ms, fail above ${Math.round(budget * 1.25)} ms)`;
   // GitHub shows ::warning:: lines on the run's summary.

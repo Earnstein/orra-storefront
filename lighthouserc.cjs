@@ -65,8 +65,10 @@ module.exports = {
         assertions: {
           "resource-summary:script:size": ["error", { ...median, maxNumericValue: SCRIPT_BYTES[path] }],
           "cumulative-layout-shift": ["error", { ...median, maxNumericValue: 0.1 }],
-          // An assertion has one level, so the + 10% warning is scripts/lighthouse-warnings.mjs.
-          "largest-contentful-paint": ["error", { ...median, maxNumericValue: Math.round(LCP_MS[path] * 1.25) }],
+          // The true median of the 5 LCPs ("median-run" would take the LCP of the run nearest the
+          // median FCP and TTI), the value scripts/lighthouse-warnings.mjs warns on at + 10%: an
+          // assertion has one level.
+          "largest-contentful-paint": ["error", { aggregationMethod: "median", maxNumericValue: Math.round(LCP_MS[path] * 1.25) }],
         },
       })),
     },
