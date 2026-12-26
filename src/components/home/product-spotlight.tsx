@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { Container, Media, Section, Stack } from "@/components/primitives";
 import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { getSpotlightProduct } from "@/lib/catalog/queries";
 import { formatPrice } from "@/lib/format";
 
@@ -28,17 +27,14 @@ export async function ProductSpotlight() {
           </Stack>
           <p className="max-w-prose text-muted-foreground">{spotlight.description}</p>
 
-          <dl className="flex flex-col">
+          {/* One div per term and value, as a <dl> allows; the hairlines are its borders. */}
+          <dl className="flex flex-col border-b border-border">
             {spotlight.details.map((detail) => (
-              <div key={detail.term} className="flex flex-col">
-                <Separator />
-                <div className="flex justify-between gap-4 py-3 caption">
-                  <dt className="text-muted-foreground">{detail.term}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
+              <div key={detail.term} className="flex justify-between gap-4 border-t border-border py-3 caption">
+                <dt className="text-muted-foreground">{detail.term}</dt>
+                <dd>{detail.value}</dd>
               </div>
             ))}
-            <Separator />
           </dl>
 
           <Link href={`/products/${spotlight.slug}`} className={buttonVariants({ className: "w-full sm:w-auto sm:self-start" })}>
