@@ -47,3 +47,6 @@ next-env.d.ts
 /test-results/
 /blob-report/
 /playwright/.cache/
+
+# Lighthouse CI reports (npm run test:lighthouse)
+/.lighthouseci/
