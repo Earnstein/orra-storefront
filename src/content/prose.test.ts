@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { DEMO_DATA_DAYS } from "@/lib/admin/demo-data";
 import { DELIVERY_BUSINESS_DAYS } from "@/lib/catalog/delivery";
 import { knownFromSeed } from "@/test/known-content";
 import { isKnownRoute } from "./blocks";
@@ -33,6 +34,13 @@ describe("help and legal pages", () => {
 
   it("state the delivery window the store uses", () => {
     expect(text(getHelpPage("delivery")!)).toContain(`${DELIVERY_BUSINESS_DAYS.min}–${DELIVERY_BUSINESS_DAYS.max} business days`);
+  });
+
+  it("say bags left untouched go after the demo's retention period, signed in or not", () => {
+    // The nightly reset deletes every cart untouched for DEMO_DATA_DAYS, account carts included.
+    const privacy = text(getLegalPage("privacy")!);
+    expect(privacy).toContain(`bags left untouched are deleted after ${DEMO_DATA_DAYS} days`);
+    expect(privacy).not.toMatch(/saved items and bag stay/);
   });
 
   it("promise nothing for later", () => {

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { RESERVED_COLLECTION_SLUGS, resolveCollection } from "@/lib/catalog/collections";
 import { getCategories, getCollectionProducts } from "@/lib/catalog/queries";
+import { listingImages } from "@/lib/listing-metadata";
+import { pageMetadata } from "@/lib/seo";
 import { CollectionListing, presentCategories } from "../../collection-listing";
 
 // A collection narrowed to one category tab (New, Women and Men have tabs). Prerendered for the
@@ -38,13 +40,15 @@ export async function generateMetadata({ params }: PageProps<"/collections/[coll
   const collection = resolveCollection(collectionSlug, categories);
   const category = categories.find((candidate) => candidate.slug === categorySlug);
   if (!collection?.hasTabs || !category) return {};
-  return {
+  return pageMetadata({
+    path: `/collections/${collection.slug}/${category.slug}`,
     title: `${collection.title}: ${category.name}`,
     description:
       collection.scope.kind === "new"
         ? `The latest ${category.name.toLowerCase()} from the workshop, newest first.`
         : `${category.name} for ${collection.title.toLowerCase()}, newest first.`,
-  };
+    images: await listingImages(collection.scope, category.slug),
+  });
 }
 
 /** Renders a category tab, delegating collection and category validation to CollectionListing. */

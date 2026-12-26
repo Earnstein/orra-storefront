@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { RESERVED_COLLECTION_SLUGS, resolveCollection } from "@/lib/catalog/collections";
 import { getCategories } from "@/lib/catalog/queries";
+import { listingImages } from "@/lib/listing-metadata";
+import { pageMetadata } from "@/lib/seo";
 import { CollectionListing } from "../collection-listing";
 
 // Prerendered for every collection (New, Women, Men and each category) from cached catalogue
@@ -24,7 +26,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/collections/[collection]">): Promise<Metadata> {
   const collection = resolveCollection((await params).collection, await getCategories());
   if (!collection) return {};
-  return { title: collection.title, description: collection.description };
+  return pageMetadata({
+    path: `/collections/${collection.slug}`,
+    title: collection.title,
+    description: collection.description,
+    images: await listingImages(collection.scope),
+  });
 }
 
 /** Renders the requested collection, delegating slug validation and data loading to CollectionListing. */

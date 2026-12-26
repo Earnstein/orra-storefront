@@ -8,6 +8,7 @@ import { ArchivedProduct } from "@/components/product/archived-product";
 import { getAllProductSlugs, getProductPage, getRelatedProducts } from "@/lib/catalog/queries";
 import { stockStatus } from "@/lib/catalog/stock";
 import { ogImage } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 // Product pages are prerendered from cached catalogue reads, so stock and price edits show up
@@ -26,11 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const product = await getProductPage((await params).slug);
   if (!product) return {};
   if (product.archived) return { title: product.name, robots: { index: false } };
-  return {
+  return pageMetadata({
+    path: `/products/${product.slug}`,
     title: product.name,
     description: product.description,
-    openGraph: { images: [ogImage(product.images[0])] },
-  };
+    images: [ogImage(product.images[0])],
+  });
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {

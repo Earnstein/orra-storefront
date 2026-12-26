@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import { Monitoring } from "@/components/monitoring";
 import { Providers } from "@/components/providers";
+import { openGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -18,8 +19,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
+  // Pages that set their own openGraph go through openGraph() in src/lib/seo.ts, which keeps these.
+  openGraph: openGraph(),
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
