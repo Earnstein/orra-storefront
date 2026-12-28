@@ -20,7 +20,8 @@
     "postinstall": "node scripts/fix-intent-bin.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:lighthouse": "lhci autorun && node scripts/lighthouse-warnings.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -54,6 +55,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@electric-sql/pglite": "^0.5.8",
+    "@lhci/cli": "0.15.1",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4",
     "@tanstack/eslint-plugin-query": "^5.104.1",

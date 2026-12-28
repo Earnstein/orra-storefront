@@ -108,3 +108,35 @@ test("the added-to-bag panel", async ({ page }) => {
   await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
   expect(await seriousViolations(page)).toEqual([]);
 });
+
+// Every page type at rest (M7): each waits for its own content, then expects no serious or critical
+// violations. /about joins with its page (module 6).
+const pages: { name: string; path: string; ready: (page: Page) => ReturnType<Page["locator"]> }[] = [
+  { name: "a product page", path: "/products/leather-tote-tan", ready: (page) => page.getByRole("heading", { level: 1, name: "Leather tote" }) },
+  { name: "the Women landing", path: "/women", ready: (page) => page.getByRole("heading", { name: "The edit" }) },
+  { name: "the stories index", path: "/stories", ready: (page) => page.getByRole("heading", { level: 1 }) },
+  { name: "a story", path: "/stories/knitwear", ready: (page) => page.getByRole("heading", { name: "Shop the story" }) },
+  { name: "search results", path: "/search?q=leather", ready: (page) => page.getByRole("main").locator('a[href^="/products/"]').first() },
+  { name: "the not-found page", path: "/no-such-page", ready: (page) => page.getByRole("heading", { level: 1 }) },
+  { name: "a help page", path: "/help/delivery", ready: (page) => page.getByRole("heading", { level: 1, name: "Delivery" }) },
+  // A table from md, one block per cookie on phones.
+  { name: "a legal page with its table", path: "/legal/cookies", ready: (page) => page.locator("main table, main ul").filter({ visible: true }).first() },
+];
+
+for (const { name, path, ready } of pages) {
+  test(name, async ({ page }) => {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(ready(page)).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+}
+
+test("the homepage", async ({ page }) => {
+  // Reduced motion stops the hero's autoplay, so the first slide is measured at rest rather than
+  // mid-wipe (its progress bar animates for as long as autoplay runs).
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator('[aria-roledescription="carousel"]')).toBeVisible();
+  await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
+  expect(await seriousViolations(page)).toEqual([]);
+});
