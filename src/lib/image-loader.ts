@@ -4,8 +4,14 @@ type LoaderProps = { src: string; width: number; quality?: number };
 
 /**
  * next/image loader. Unsplash (imgix) resizes and re-encodes on its own CDN, so those
- * URLs get width/quality/format params and load straight from the CDN. Everything else
- * goes through Next's built-in optimiser.
+ * URLs get width/quality/format params and load straight from the CDN.
+ *
+ * Every other photo (admin uploads in our Vercel Blob store, files in public/) loads as it is.
+ * Next's own optimiser can't take them: with a custom loader its `/_next/image` route answers
+ * 404 to everything (next-server.js, `loader !== 'default'`), so pointing at it left uploads
+ * broken. Uploads are capped at 4 MB (src/lib/admin/products/uploads.ts). The `w` parameter
+ * only keeps each srcset entry distinct (Blob and static files ignore it) and tells
+ * next/image the loader handles widths.
  */
 export default function imageLoader({ src, width, quality }: LoaderProps) {
   if (src.startsWith("https://images.unsplash.com/")) {
@@ -17,5 +23,5 @@ export default function imageLoader({ src, width, quality }: LoaderProps) {
     if (!url.searchParams.has("fit")) url.searchParams.set("fit", "max");
     return url.toString();
   }
-  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality ?? 75}`;
+  return `${src}${src.includes("?") ? "&" : "?"}w=${width}`;
 }
