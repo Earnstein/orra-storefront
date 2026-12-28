@@ -27,8 +27,8 @@ export const PRIVATE_PATHS = [
   "/sign-up",
 ] as const;
 
-/** Pages from code, not the catalogue. /about joins when its page exists (M7 module 6). */
-const STATIC_PATHS = ["/", "/women", "/men", "/stories"];
+/** Pages from code, not the catalogue. */
+const STATIC_PATHS = ["/", "/women", "/men", "/stories", "/about"];
 
 /**
  * Every indexable URL, absolute on `base`: the static pages, stories, help and legal pages, each

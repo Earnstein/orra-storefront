@@ -36,7 +36,7 @@ describe("sitemapEntries", () => {
   });
 
   it("lists the pages anyone can land on", () => {
-    for (const path of ["/", "/women", "/men", "/stories", "/collections/new", "/collections/women", "/collections/men"]) {
+    for (const path of ["/", "/women", "/men", "/stories", "/about", "/collections/new", "/collections/women", "/collections/men"]) {
       expect(urls, path).toContain(new URL(path, base).toString());
     }
     for (const story of stories) expect(urls).toContain(`https://orra.test/stories/${story.slug}`);
@@ -50,10 +50,6 @@ describe("sitemapEntries", () => {
     for (const category of new Set(live.map((p) => p.category))) expect(urls).toContain(`https://orra.test/collections/${category}`);
     const menTabs = urls.filter((url) => url.startsWith("https://orra.test/collections/men/"));
     expect(menTabs.map((url) => url.split("/").at(-1)).sort()).toEqual([...menCategories].sort());
-  });
-
-  it("lists only pages that exist: /about waits for its page", () => {
-    expect(urls).not.toContain("https://orra.test/about");
   });
 
   it("lists no private or personal page, and every URL is absolute on the base", () => {
