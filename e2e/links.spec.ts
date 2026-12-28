@@ -12,11 +12,10 @@ const PAGES = [
   "/stories/knitwear",
   "/help/contact",
   "/legal/privacy",
+  "/about",
 ];
 const PRODUCT_LINKS = 3;
 const REMOVED = /^\/(stores|services)(\/|$)|^\/about\//;
-// The footer links to /about before its page exists (module 6 adds it, and this exception goes).
-const NOT_YET = new Set(["/about"]);
 
 /** Same-site links in the header, footer and main content, the hash dropped and the query kept. */
 async function linksOn(page: Page): Promise<string[]> {
@@ -45,7 +44,6 @@ test("every same-site link answers below 400, and none leads into a removed rout
 
   const broken: string[] = [];
   for (const href of links) {
-    if (NOT_YET.has(href)) continue;
     const response = await page.request.get(href);
     if (response.status() >= 400) broken.push(`${href} → ${response.status()}`);
   }

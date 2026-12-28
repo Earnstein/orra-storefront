@@ -27,7 +27,7 @@ export function ProsePage({ page, children }: { page: Page; children?: React.Rea
   );
 }
 
-function ProseItem({ item }: { item: ProseBody }) {
+export function ProseItem({ item }: { item: ProseBody }) {
   if (typeof item === "string") return <p>{item}</p>;
   if ("list" in item) {
     return (
